@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "01-fundamentals/*",
+    "02-ownership-and-memory/*",
+    "03-data-modeling/*",
+]
+resolver = "3"
