@@ -11,6 +11,8 @@ fn main() {
     }
 
     print_payload(&payload);
+
+    bank_main();
 }
 
 fn print_payload(payload: &str) {
@@ -23,4 +25,23 @@ fn validate_payload(payload: &str) -> bool {
 
 fn append_status(payload: &mut String) {
     payload.push_str(":Validated");
+}
+
+struct BankAccount {
+    balance: i64,
+}
+
+fn bank_main(){
+
+    let mut account = BankAccount {
+        balance: 1000,
+    };
+
+    deposit(&mut account, 500);
+
+    println!("Account Balance: {}", account.balance);
+}
+
+fn deposit(account: &mut BankAccount, amount: i64) {
+    account.balance += amount;
 }
